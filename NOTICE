@@ -1,0 +1,25 @@
+bods-record-mapper
+Copyright 2026 Simon Baertschi
+
+This product includes the JSON Schema files of the Beneficial Ownership Data
+Standard (BODS) version 0.4, vendored unmodified in
+src/bods_record_mapper/schema/bods-0.4/.
+
+  Schema contents of the Beneficial Ownership Data Standard are
+  Copyright (C) 2016-2024 Open Ownership.
+  Licensed under the Apache License, Version 2.0.
+  Source: https://github.com/openownership/data-standard
+  Upstream branch "0.4.0" at commit acdc7fd13db478fb9ed17dbef3e6bf48768cd7ce
+  (the upstream project names 0.4.0 as a branch, not a tag)
+  Upstream licence text: src/bods_record_mapper/schema/bods-0.4/LICENSE.upstream
+
+The SHA-256 of each vendored file is pinned in tests/test_vendored_schema.py,
+not next to the files.
+
+The test fixture tests/fixtures/gleif/rr-excerpt.csv is an excerpt of the GLEIF
+Level 2 relationship record Golden Copy, which GLEIF publishes under the
+Creative Commons CC0 1.0 licence. See tests/fixtures/gleif/README.md.
+
+The mapping logic in this repository was written from the BODS 0.4
+specification and the published column layout of the GLEIF Level 2 CSV only. No code from any
+other BODS pipeline was copied.

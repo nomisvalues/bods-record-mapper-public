@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schema/registry-provenance.v1.json",
+  "title": "registry-provenance v1",
+  "description": "One row per BODS relationship statement: where the claim came from, in terms BODS has no slot for (original-document hash, extractor, location).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "statement_id",
+    "record_id",
+    "source_system",
+    "source_url",
+    "document_sha256",
+    "retrieved_at",
+    "extractor"
+  ],
+  "properties": {
+    "schema": {
+      "const": "registry-provenance.v1"
+    },
+    "statement_id": {
+      "type": "string",
+      "minLength": 32,
+      "maxLength": 64
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_system": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_url": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "document_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "retrieved_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}(T([01]\\d|2[0-3]):[0-5]\\d:[0-5]\\dZ)?$"
+    },
+    "extractor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "locator": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

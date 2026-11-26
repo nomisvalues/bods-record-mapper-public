@@ -1,0 +1,27 @@
+name: ci
+
+# Manual trigger only: run once on the final head, not on every push.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install pinned test dependencies
+        run: python -m pip install --require-hashes -r requirements-test.txt
+      - name: Install package
+        run: python -m pip install --no-deps -e .
+      - name: Tests
+        run: python -m pytest -q
